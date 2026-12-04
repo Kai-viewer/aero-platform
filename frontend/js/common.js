@@ -26,8 +26,8 @@ function renderUserPanel() {
     });
   } else {
     container.innerHTML = `
-      <input type="text" id="login-user" placeholder="帳號" />
-      <input type="password" id="login-pass" placeholder="密碼" />
+      <input type="text" id="login-user" aria-label="帳號" autocomplete="username" placeholder="帳號" />
+      <input type="password" id="login-pass" aria-label="密碼" autocomplete="current-password" placeholder="密碼" />
       <button type="button" id="btn-login">登入</button>
     `;
     document.getElementById("btn-login").addEventListener("click", async () => {

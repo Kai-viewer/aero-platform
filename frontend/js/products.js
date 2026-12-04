@@ -28,19 +28,17 @@ async function loadProducts() {
     grid.innerHTML = products
       .map(
         (p) => `
-        <div class="product-card">
+        <article class="product-card">
           <img src="${p.image_url}" alt="${escapeHtml(p.name)}" />
           <h3>${escapeHtml(p.name)}</h3>
           <div class="muted">編號：${p.id} ｜ 分類：${escapeHtml(p.category)}</div>
           <p>${escapeHtml(p.specs)}</p>
           <div class="price-text">NT$ ${p.price.toLocaleString()}</div>
-          <div style="margin-top:8px; display:flex; gap:6px;">
-            <button type="button" data-add-product="${escapeHtml(p.id)}">加入暫存清單</button>
-            <a href="#inquiry?product=${encodeURIComponent(p.id)}">
-              <button type="button">立即詢價</button>
-            </a>
+          <div class="product-actions">
+            <button type="button" class="button-secondary" data-add-product="${escapeHtml(p.id)}">加入暫存清單</button>
+            <a class="button-link" href="#inquiry?product=${encodeURIComponent(p.id)}">立即詢價 <span aria-hidden="true">→</span></a>
           </div>
-        </div>
+        </article>
       `
       )
       .join("");
